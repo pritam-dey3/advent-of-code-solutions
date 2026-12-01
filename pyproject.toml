@@ -37,6 +37,4 @@ ignore = ["E731"]
 line-length = 88
 
 [tool.ruff.lint.per-file-ignores]
-".agents/**/*.py" = ["E402"]
-"agent-tasks/**/*.py" = ["E402"]
 "explore/**/*.py" = ["E402"]
