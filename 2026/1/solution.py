@@ -4,12 +4,7 @@ from collections import defaultdict
 def sort_ids(inp: str):
     counts: dict[str, int] = defaultdict(int)
     for num in inp.splitlines():
-        if not num:
-            continue
-        if num not in counts:
-            counts[num] = 0
-        else:
-            counts[num] += 1
+        counts[num] += 1
 
     return sorted(counts.keys(), key=lambda k: counts[k], reverse=True)
 

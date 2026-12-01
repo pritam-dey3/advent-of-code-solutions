@@ -9,6 +9,9 @@ wheels/
 # files
 *.xls*
 
+# Advent of Code personal inputs
+input.txt
+
 # secrets
 .env
 
