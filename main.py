@@ -4,6 +4,7 @@ import time
 from datetime import date
 from typing import Annotated, Literal
 
+from aocd import submit
 from cyclopts import App, Parameter
 
 from utils import download_example_and_input, setup_day
@@ -18,6 +19,7 @@ def default(
     part: Annotated[Literal[1, 2], Parameter(alias="-p")],
     year: int = CURRENT_YEAR,
     is_test: Annotated[bool, Parameter(alias=["-t", "--test"])] = False,
+    do_submit: Annotated[bool, Parameter(alias=["-s"])] = False,
 ):
     spec = importlib.util.spec_from_file_location(
         "aoc_script", f"{year}/{day}/solution.py"
@@ -49,6 +51,10 @@ def default(
     print(
         f"Day-{day} Part-{part} script finished in {elapsed} seconds.\nAnswer = {ans}"
     )
+
+    if do_submit:
+        assert not is_test, "Test results should not be submitted"
+        submit(ans, part="a" if part == 1 else "b", day=day, year=year)
 
 
 @app.command
