@@ -63,17 +63,21 @@ def is_square(start_p: complex, next_p: complex, remaining: list[complex]) -> bo
 
 
 def part2(inp: str):
+    lines = inp.splitlines()
     all_trees = [
         complex(i, j)
-        for i, line in enumerate(inp.splitlines())
+        for i, line in enumerate(lines)
         for j, v in enumerate(line)
         if v == "#"
     ]
     counter = 0
     for i, tree in enumerate(all_trees):
         remaining = all_trees[i:]
+        max_side = min(len(lines), len(lines) - tree.real)
         for next_p in remaining[1:]:
             if next_p.imag > tree.imag:
+                continue
+            if abs(next_p - tree) > max_side:
                 continue
             if is_square(tree, next_p, remaining):
                 counter += 1
