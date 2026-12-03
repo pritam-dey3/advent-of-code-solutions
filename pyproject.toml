@@ -23,7 +23,7 @@ download = "uv run main.py download"
 setup = "uv run main.py setup"
 
 [tool.pyrefly]
-project-includes = ["src", "tests"]
+project-includes = ["2026"]
 search-path = ["."]
 
 [tool.pytest.ini_options]
