@@ -21,6 +21,7 @@ def default(
     is_test: Annotated[bool, Parameter(alias=["-t", "--test"])] = False,
     do_submit: Annotated[bool, Parameter(alias=["-s"])] = False,
 ):
+    sys.path.insert(0, f"{year}/{day}")
     spec = importlib.util.spec_from_file_location(
         "aoc_script", f"{year}/{day}/solution.py"
     )
