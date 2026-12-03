@@ -1,4 +1,4 @@
-from typing import Literal, Final
+from typing import Literal
 
 ForestType = list[list[Literal[".", "#"]]]
 
@@ -48,62 +48,35 @@ def part1(inp: str):
     return counter
 
 
-def is_out_of_bound(test: complex, wrt: complex, forest_dim: int):
-    if (test.real < 0 or test.real >= forest_dim) or (
-        test.imag < 0 or test.imag >= forest_dim
-    ):
-        return True
-    if wrt.real < test.real < forest_dim and 0 <= test.imag < forest_dim:
-        return False
-    elif test.real < wrt.real:
-        return True
-    else:
-        return test.real < wrt.real
-
-
-def get_next_trees_from(start_p: complex, forest: ForestType):
-    next_trees = []
-    forest_dim = len(forest)
-    for j in range(int(start_p.imag + 1)):
-        for i in range(int(start_p.real) + 1, forest_dim):
-            if forest[i][j] == "#":
-                next_trees.append(complex(i, j))
-    return next_trees
-
-
-def is_square(start_p: complex, next_p: complex, forest: ForestType) -> bool:
+def is_square(start_p: complex, next_p: complex, remaining: list[complex]) -> bool:
     direction = next_p - start_p
     # print("\n\nstarting with", start_p, " - ", next_p)
     prev_next_p = next_p
-    for _ in range(3):
+    for _ in range(2):
         next_p = direction * 1j + next_p
         # print(next_p)
-        if is_out_of_bound(next_p, start_p, len(forest)):
-            break
-        if forest[int(next_p.real)][int(next_p.imag)] != "#":
-            break
+        if next_p not in remaining:
+            return False
         direction = next_p - prev_next_p
         prev_next_p = next_p
-        # print(f"{direction=}")
-    else:
-        if start_p == next_p:
-            return True
-    return False
-
-
-def get_squares_pt2_at(forest: ForestType, start_p: complex) -> int:
-    counter = 0
-    for next_p in get_next_trees_from(start_p, forest):
-        if is_square(start_p, next_p, forest):
-            counter += 1
-    return counter
+    return True
 
 
 def part2(inp: str):
-    forest = build_forest(inp)
+    all_trees = [
+        complex(i, j)
+        for i, line in enumerate(inp.splitlines())
+        for j, v in enumerate(line)
+        if v == "#"
+    ]
     counter = 0
-    for i in range(len(forest)):
-        for j in range(len(forest)):
-            counter += get_squares_pt2_at(forest, complex(i, j))
-            # print(i, j, counter, "\n")
+    for i, tree in enumerate(all_trees):
+        remaining = all_trees[i:]
+        for next_p in remaining[1:]:
+            if next_p.imag > tree.imag:
+                continue
+            if is_square(tree, next_p, remaining):
+                counter += 1
+        # print(tree)
+        # print(i, j, counter, "\n")
     return counter
