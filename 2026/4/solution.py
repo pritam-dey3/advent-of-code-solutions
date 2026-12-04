@@ -1,4 +1,3 @@
-import json
 from itertools import cycle, product
 
 # barcode_scores = {}
@@ -20,6 +19,7 @@ def min_instruction(barcode: str):
         for perm in product(unique_chars, repeat=instr_size):
             if len(set(perm)) < len(unique_chars):
                 continue
+            # print("".join(perm))
             instr_found = True
             instr = cycle(perm)
             for col in barcode:
@@ -52,5 +52,39 @@ def part1(inp: str):
     return total
 
 
+def merge(prev_instr: str, new_chunk: str):
+    new_instr = prev_instr
+    for i, col in enumerate(prev_instr):
+        if i >= len(new_chunk):
+            return new_instr
+        if col == "?":
+            new_instr = new_instr[:i] + new_chunk[i] + new_instr[i + 1 :]
+        elif new_chunk[i] == "?":
+            continue
+        elif col != new_chunk[i]:
+            # print(col, i, end="\t")
+            return
+    return new_instr
+
+
 def part2(inp: str):
-    pass
+    barcode = inp.replace("\n", "")
+
+    for instr_size in range(1, len(barcode) + 1):
+        instr_found = True
+        probable_instr = barcode[:instr_size]
+
+        for i in range(len(barcode) // instr_size + 1):
+            # print(instr_size, probable_instr, barcode[instr_size * i: instr_size * (i + 1)])
+            probable_instr = merge(
+                probable_instr, barcode[instr_size * i: instr_size * (i + 1)]
+            )
+            # print(probable_instr, "\n")
+            if probable_instr is None:
+                instr_found = False
+                break
+
+        if instr_found:
+            break
+
+    return instr_size
