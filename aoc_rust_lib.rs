@@ -26,7 +26,6 @@ macro_rules! days {
 }
 
 days! {
-    y26d01 = "2026/1/solution.rs",
     y23d01 = "2023/1/solution.rs",
     y23d02 = "2023/2/solution.rs",
     y23d03 = "2023/3/solution.rs",
@@ -39,4 +38,6 @@ days! {
     y23d12 = "2023/12/solution.rs",
     y21d18 = "2021/18/solution.rs",
     y21d25 = "2021/25/solution.rs",
+    y26d01 = "2026/1/solution.rs",
+    y26d02 = "2026/2/solution.rs",
 }

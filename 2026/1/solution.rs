@@ -1,6 +1,5 @@
 use pyo3::prelude::*;
 use std::collections::HashMap;
-use std::fs;
 
 fn sort_ids(inp: &str) -> Vec<i32> {
     let mut counts = HashMap::<&str, u16>::new();

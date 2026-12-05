@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 
@@ -23,6 +24,49 @@ pub fn part2(inp: &str) -> i64 {
 """
 
 DAYS_BLOCK = re.compile(r"(days!\s*\{)(.*?)(\})", re.DOTALL)
+
+TEST_HEADER = re.compile(r"^(@{9}.*)$", re.MULTILINE)
+TEST_TAG = re.compile(r"\[([^\]]*)\]")
+
+
+@dataclass
+class TestCase:
+    """A single input from test.txt."""
+
+    name: str
+    input: str
+    expected: str | None = None
+    skip: bool = False
+
+
+def parse_test_cases(text: str) -> list[TestCase]:
+    """Split test.txt into cases separated by `@@@@@@@@@ [n: name] [e: expected]`."""
+    parts = TEST_HEADER.split(text)
+    preamble = parts[0].strip("\n")
+    cases = [TestCase("1", preamble)] if preamble else []
+
+    for header, body in zip(parts[1::2], parts[2::2]):
+        name = expected = None
+        skip = False
+        for tag in TEST_TAG.findall(header):
+            key, _, value = tag.partition(":")
+            key, value = key.strip().lower(), value.strip()
+            if key == "n":
+                name = value
+            elif key == "e":
+                expected = value
+            elif key == "skip":
+                skip = True
+            else:
+                raise ValueError(f"Unknown test case tag [{key}]")
+
+        if expected is None:
+            raise ValueError(f"Missing [e: expected] in header: {header.strip()!r}")
+
+        name = name or str(len(cases) + 1)
+        cases.append(TestCase(name, body.strip("\n"), expected, skip))
+
+    return cases or [TestCase("1", "")]
 
 
 def register_rust_day(day: int, year: int) -> str:
