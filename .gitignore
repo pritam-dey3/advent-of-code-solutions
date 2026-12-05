@@ -20,3 +20,6 @@ input.txt
 dump
 legacy*
 explore/
+
+# rust
+target/

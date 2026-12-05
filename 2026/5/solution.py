@@ -40,12 +40,13 @@ patterns = {
 }
 
 
-def get_buttons(inp: str):
+def get_buttons(inp: str) -> dict[str, Callable[[int], int]]:
     buttons = {}
     for key, pat in patterns.items():
         values = re.findall(pat, inp)
         for v in values:
             buttons[f"{key}-{v}"] = partial(globals()[key], value=v)
+    # pyrefly: ignore[bad-return]
     return buttons
 
 
