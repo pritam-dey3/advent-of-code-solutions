@@ -65,45 +65,25 @@ def part1(inp: str):
     return sum(all_nums)
 
 
-class Num:
-    def __init__(self, value: int):
-        self.value = value
-
-    def apply_op(self, op: Callable[[int], int]):
-        return Num(op(self.value))
-
-    def __eq__(self, other: object):
-        if isinstance(other, Num):
-            return self.value == other.value
-        else:
-            return False
-
-    def __hash__(self):
-        return self.value
-
-
 def part2(inp: str):
     buttons = get_buttons(inp)
 
     unbranched = set()
     finished = set()
     total = 0
-    unbranched.add(Num(0))
+    unbranched.add(0)
 
     while len(unbranched) != 0:
         num = unbranched.pop()
         for op in buttons.values():
-            new_num = num.apply_op(op)
+            new_num = op(num)
             if new_num == num:
                 continue
-            if new_num.value > 9999:
+            if new_num > 9999:
                 continue
             if new_num not in unbranched and new_num not in finished:
                 unbranched.add(new_num)
         finished.add(num)
-        total += num.value
-        # print(" ".join(str(num.value) for num in unbranched))
-        # print(total)
-        # print()
+        total += num
 
     return total
