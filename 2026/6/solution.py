@@ -188,8 +188,6 @@ def part2(inp: str):
     v = create_space_mat(target_one, target_two, target_three)
 
     print(np.round(v @ np.linalg.inv(u)))
-
     target_select = v @ np.linalg.inv(u) @ np.hstack([1, select])
-    print(target_select)
-
+    
     return ",".join(str(int(v)) for v in target_select[1:])
