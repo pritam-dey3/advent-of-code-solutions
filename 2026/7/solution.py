@@ -2,6 +2,9 @@ import re
 
 import numpy as np
 
+# pyrefly: ignore[missing-import]
+from part2 import solve
+
 
 def get_instructions(inp: str):
     instructions: dict[str, str] = {}
@@ -35,15 +38,5 @@ def part1(inp: str):
     return ",".join(str(int(v)) for v in find_location("SHOVEL", instructions))
 
 
-def advanced_find_location(name: str, instructions: dict[str, str]):
-    if name in instructions:
-        return find_location(name, instructions)
-
-
 def part2(inp: str):
-    loc_names = re.findall(r"\b[A-Z]+\b", inp, re.MULTILINE)
-    instructions = get_instructions(inp)
-    for name in set(loc_names):
-        if name in instructions:
-            continue
-        print(f"{name} => {len(re.findall(rf'\b{name}\b', inp, re.MULTILINE))}")
+    return solve(inp)
